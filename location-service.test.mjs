@@ -74,3 +74,40 @@ describe('US-06: View Location History', () => {
       .toEqual([]);
   });
 });
+
+
+describe('US-07: View Last Recorded Location', () => {
+  let tracker;
+
+  beforeEach(() => {
+    const data = new Map();
+    tracker = createLocationService({
+      getItem: key => data.get(key) ?? null,
+      setItem: (key, value) => data.set(key, value)
+    });
+  });
+
+  it('returns the most recent location', () => {
+    tracker.addLocation('cat1', 'Living room');
+    tracker.addLocation('cat1', 'Bedroom');
+
+    expect(tracker.getLastLocation('cat1').location)
+      .toBe('Bedroom');
+  });
+
+  it('returns null when no location exists', () => {
+    expect(tracker.getLastLocation('cat1'))
+      .toBeNull();
+  });
+
+  it('returns the correct location for each cat', () => {
+    tracker.addLocation('cat1', 'Bedroom');
+    tracker.addLocation('cat2', 'Kitchen');
+
+    expect(tracker.getLastLocation('cat1').location)
+      .toBe('Bedroom');
+
+    expect(tracker.getLastLocation('cat2').location)
+      .toBe('Kitchen');
+  });
+});

@@ -37,7 +37,12 @@ function createLocationService(storage) {
       .sort((a, b) => b.timestamp.localeCompare(a.timestamp));
   }
 
-  return { loadLocations, addLocation, getLocationHistory };
+  function getLastLocation(catId) {
+  const records = getLocationHistory(catId);
+  return records.length > 0 ? records[0] : null;
+}
+
+return { loadLocations, addLocation, getLocationHistory, getLastLocation };
 }
 
 if (typeof module !== 'undefined') {
