@@ -64,7 +64,14 @@ function renderCats() {
     title.textContent = '🐱 ' + cat.name;
     const details = document.createElement('p');
     details.textContent = `${cat.breed} · ${cat.age} ${Number(cat.age) === 1 ? 'year' : 'years'} old`;
-    info.append(title, details);
+    const lastLocation = locationService.getLastLocation(cat.id);
+const lastLocationText = document.createElement('p');
+
+lastLocationText.textContent = lastLocation
+  ? `Last location: ${lastLocation.location} · ${new Date(lastLocation.timestamp).toLocaleString()}`
+  : 'No location recorded yet.';
+
+info.append(title, details, lastLocationText);
 
     const actions = document.createElement('div');
     actions.className = 'card-actions';
@@ -160,7 +167,7 @@ document.getElementById('location-form')
       locationMessage.className = 'message success';
       locationInput.value = '';
       historyCat.value = locationCat.value;
-      renderLocationHistory();
+renderCats();
     } catch (error) {
       locationMessage.textContent = error.message;
       locationMessage.className = 'message error';
