@@ -10,7 +10,10 @@ Cat Tracker is a web application for managing cat profiles and recording their l
 - Add location records for saved cats (US-05).
 - Automatically record dates and times.
 - View location history for each cat (US-06).
-- Display the most recent location first.
+- Display location history in newest-first order.
+- View the last recorded location and timestamp on each cat's profile (US-07).
+- Automatically update the last location when a new location is saved.
+- Display a message when no location has been recorded.
 - Validate user input.
 - Save profiles and location records using localStorage.
 
@@ -38,8 +41,13 @@ Run the following commands in the project folder:
     npm ci
     npm test
 
-Seven automated tests cover location recording, input
-validation, storage, and location history.
+Ten automated tests cover location recording, input validation, storage, location history, and the last recorded location.
+
+- US-05: 4 tests passed.
+- US-06: 3 tests passed.
+- US-07: 3 tests passed.
+
+All 10 automated tests passed successfully after merging into the main branch.
 
 ## Known Limitations
 - Live GPS tracking is not implemented.
